@@ -82,9 +82,9 @@ def register(request):
         if existing_user:return render(request, 'register.html', {'error': 'Username already exists.'})
 
         #Bad password
-        #hashed_password =password
+        hashed_password =password
         # Hashed / good password
-        hashed_password = make_password(password)
+        #hashed_password = make_password(password)
 
         # Insert new user
         sql = """
@@ -112,35 +112,35 @@ def login(request):
         password = request.POST.get('password')
 
         #SQL for bad password
-        #sql = "SELECT id, username FROM auth_user WHERE username = %s AND password = %s"
-        #with connection.cursor() as cursor:
-        #    cursor.execute(sql, [username, password])
-        #    user = cursor.fetchone()
+        sql = "SELECT id, username FROM auth_user WHERE username = %s AND password = %s"
+        with connection.cursor() as cursor:
+            cursor.execute(sql, [username, password])
+            user = cursor.fetchone()
 
         #SQL for good password
-        sql ="SELECT id, username, password FROM auth_user WHERE username = %s"
-        with connection.cursor() as cursor:
-            cursor.execute(sql, [username])
-            user = cursor.fetchone()
+        #sql ="SELECT id, username, password FROM auth_user WHERE username = %s"
+        #with connection.cursor() as cursor:
+        #    cursor.execute(sql, [username])
+        #    user = cursor.fetchone()
 
 
     #For bad password
-        #if user:
-            #request.session['user_id'] = user[0]
-            #request.session['username'] = user[1]
+        if user:
+            request.session['user_id'] = user[0]
+            request.session['username'] = user[1]
 
-            #return redirect('home')
+            return redirect('home')
 
         #For good password
-        if user:
-            stored_password = user[2]
-            if check_password(password, stored_password):
+        #if user:
+            #stored_password = user[2]
+            #if check_password(password, stored_password):
 
                 #failed_attempts.pop(username, None)
-                request.session['user_id'] = user[0]
-                request.session['username'] = user[1]
+            #    request.session['user_id'] = user[0]
+            #    request.session['username'] = user[1]
 
-                return redirect('home')
+            #    return redirect('home')
 
             #else:
                 #failed_attempts[username] = (failed_attempts.get(username, 0) + 1)
