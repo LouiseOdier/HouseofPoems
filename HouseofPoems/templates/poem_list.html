@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Poem Library</title>
+</head>
+<body>
+
+    <h1>Poem Library</h1>
+
+    <p>Welcome, {{ request.user.username }}!</p>
+
+    <a href="{% url 'poem_add' %}">
+        Add a new poem
+    </a>
+
+    <hr>
+
+    {% for poem in poems %}
+
+    <article>
+        <h2>{{ poem.title }}</h2>
+
+        <p>
+            Author ID: {{ poem.author_id }}
+            | {{ poem.created_at|date:"d M Y H:i" }}
+        </p>
+
+        <p>{{ poem.text|linebreaksbr }}</p>
+
+        <hr>
+    </article>
+
+    {% empty %}
+
+    <p>No poems yet.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'home' %}">Back to home</a>
+
+</body>
+</html>

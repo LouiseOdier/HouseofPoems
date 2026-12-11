@@ -1,0 +1,26 @@
+<h1>Create a new account</h1>
+
+{% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>
+        <label for="username">Name:</label>
+        <input type="text" name="username" id="username" required>
+    </p>
+
+    <p>
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password" required>
+    </p>
+
+    <button type="submit">Register</button>
+</form>
+
+<p>
+    If you already have an account. Login in here.
+    <a href="{% url 'login' %}">Login</a>
+</p>

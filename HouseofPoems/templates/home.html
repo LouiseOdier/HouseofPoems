@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+</head>
+<body>
+
+    <h1>Welcome to House of Poems</h1>
+    <p>We will store the secret poems of our lives here.</p>
+
+<h3>Poem Library</h3>
+
+    <p>
+        <a href="{% url 'poem_list' %}">
+            View all poems
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'poem_add' %}">
+            Add a new poem
+        </a>
+    </p>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+
+</body>
+</html>
